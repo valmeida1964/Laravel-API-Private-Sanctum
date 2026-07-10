@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\api\v1\AuthController;
 use App\Http\Controllers\Api\V1\MainController;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login']);

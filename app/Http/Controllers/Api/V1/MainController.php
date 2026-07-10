@@ -17,7 +17,7 @@ class MainController extends Controller
     public function status()
     {
         return ApiResponse::success([
-            'currentStatusString' => 'API is running',
+            'currentStatusString' => 'Private API with Sanctum is running',
             'serverDate' => now()->toDateString(),
             'serverTime' => now()->toTimeString(),
             'serverTimestamp' => now()->timestamp,
