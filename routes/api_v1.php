@@ -1,20 +1,11 @@
 <?php
 
+use App\Http\Controllers\api\v1\AuthController;
 use App\Http\Controllers\Api\V1\MainController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/mysql', function(){
-    try {
-        DB::connection()->getPdo();
-        return response()->json(['message' => 'MySql connection with success'], 200);
-    } catch (\Exception $e) {
-        return response()->json([
-            'message' => 'MySql connection failed',
-            'error' => $e->getMessage()
-        ], 500);
-    }
-});
+Route::post('/login', [AuthController::class, 'login']);
 
 Route::get('/status', [MainController::class, 'status']);
 
