@@ -51,6 +51,15 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // exception for everything else ?!
         $exceptions->render(function(\Exception $e, Request $request){
+
+            // solve the sanctum login missing route
+            if($e->getMessage() == "Route [login] not defined."){
+                return ApiResponse::error(
+                    message: "Invalid or missing authentication token",
+                    code: 401
+                );
+            }
+
             if ($request->is('api/*')) {
                 return ApiResponse::error(
                     message: "An unexpected error occurred",
