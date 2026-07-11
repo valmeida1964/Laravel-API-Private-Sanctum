@@ -9,10 +9,10 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function(){
     
     Route::get('/status', [MainController::class, 'status']);
+    Route::get('/categories',                            [MainController::class, 'listCategories']);
 
     // read routes
     Route::middleware('ability:read')->group(function(){
-        Route::get('/categories',                            [MainController::class, 'listCategories']);
         Route::get('/products',                              [MainController::class, 'listProducts']);
         Route::get('/movements',                             [MainController::class, 'listMovements']);
         Route::get('/categories/{id}',                       [MainController::class, 'getCategory']);
