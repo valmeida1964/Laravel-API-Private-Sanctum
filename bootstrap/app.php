@@ -9,6 +9,9 @@ use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Validation\ValidationException;
+use Laravel\Sanctum\Http\Middleware\CheckAbilities;
+use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -28,6 +31,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->api(prepend: [
             ThrottleRequests::class.':api' // use the 'api' rate limiter
             ]);
+
+        // sanctum abillity middleware alias
+        $middleware->alias([
+            'abilities' => CheckAbilities::class,
+            'ability' =>CheckForAnyAbility::class
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
@@ -37,6 +46,16 @@ return Application::configure(basePath: dirname(__DIR__))
         // custom exception for rate Limiting
         $exceptions->render(function(ThrottleRequestsException $e, $request){
             return ApiResponse::error('Too many requests', 429);
+        });
+
+        // sanctum AccessDeniedHttpException
+        $exceptions->render(function(AccessDeniedHttpException $e, Request $request){
+            if ($request->is('api/*')) {
+                return ApiResponse::error(
+                    message: $e->getMessage(),
+                    code: 403
+                );
+            }
         });
 
         // capture validation errors (ValidationException)
