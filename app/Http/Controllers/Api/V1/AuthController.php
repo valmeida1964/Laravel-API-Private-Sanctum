@@ -31,7 +31,9 @@ class AuthController extends Controller
 
         // generate access token
         return ApiResponse::success([
-            'token' => $user->createToken($user->name, json_decode($user->abilities))->plainTextToken,
+            'token' => $user
+                    ->createToken($user->name, json_decode($user->abilities), now()->plus(minutes: 5))
+                    ->plainTextToken,
         ]);
 
     }
