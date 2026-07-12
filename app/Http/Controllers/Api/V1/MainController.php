@@ -29,11 +29,6 @@ class MainController extends Controller
 
     public function listCategories()
     {
-        // check if sanctum ability 'read' is available for token
-        if (!auth()->user()->tokenCan('read')) {
-            return ApiResponse::error("You do not have the required ability to read categories", 403);
-        }
-
         $perPage = request()->get('per_page', 15); // 15 values per page
         $categories = Category::paginate($perPage);
 

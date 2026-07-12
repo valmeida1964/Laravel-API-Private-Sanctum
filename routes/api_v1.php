@@ -9,10 +9,10 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function(){
     
     Route::get('/status', [MainController::class, 'status']);
-    Route::get('/categories',                            [MainController::class, 'listCategories']);
-
+    
     // read routes
     Route::middleware('ability:read')->group(function(){
+        Route::get('/categories',                            [MainController::class, 'listCategories']);
         Route::get('/products',                              [MainController::class, 'listProducts']);
         Route::get('/movements',                             [MainController::class, 'listMovements']);
         Route::get('/categories/{id}',                       [MainController::class, 'getCategory']);
@@ -32,7 +32,7 @@ Route::middleware('auth:sanctum')->group(function(){
         Route::put('/movements/{id}/update',     [MainController::class, 'updateMovement']);
     });
 
-    // write routes
+    // delete routes
     Route::middleware('ability:delete')->group(function(){
         Route::delete('/movements/{id}/delete',  [MainController::class, 'deleteMovement']);
         Route::delete('/products/{id}/delete',   [MainController::class, 'deleteProduct']);
