@@ -58,6 +58,7 @@ class MainController extends Controller
             ]
         ]);
     }
+    
     public function listMovements()
     {
         $perPage = request()->get('per_page', 15); // 15 values per page
@@ -185,6 +186,7 @@ class MainController extends Controller
             201
          );
     }
+
     public function createMovement(Request $request)
     {
         $data = $request->validate([

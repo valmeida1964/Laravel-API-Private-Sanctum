@@ -32,9 +32,25 @@ class AuthController extends Controller
         // generate access token
         return ApiResponse::success([
             'token' => $user
-                    ->createToken($user->name, json_decode($user->abilities), now()->plus(minutes: 5))
+                    ->createToken($user->name, json_decode($user->abilities))
                     ->plainTextToken,
         ]);
 
     }
+
+    public function logout(Request $request)
+    {
+        // 1. revoke the current token
+        $request->user()->currentAccessToken()->delete();
+        
+        // 2. revoke specific token (ex. token id = 4) - NOTE: just for user tokens
+        // $request->user()->currentAccessToken()->delete();
+
+        // 3. revoke all  user tokens
+        // $request->user()->tokens()->delete();
+        
+        return ApiResponse::success([], 'Logged out successfully');
+
+    }
+
 }
